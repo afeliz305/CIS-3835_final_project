@@ -1,0 +1,323 @@
+/*
+Name: Anthony Feliz
+Date: April 1, 2026
+Description: Main stylesheet for the FIU final project website.
+*/
+:root {
+  --ink: #24313b;
+  --soft-ink: #4f6472;
+  --brand-red: #d7261d;
+  --header-title-font: "Honey Script", "Brush Script MT", cursive;
+  --panel: rgba(255, 255, 255, 0.88);
+  --line: #000;
+  --accent-2: #2f6f8f;
+  --shadow: 0 14px 34px rgba(36, 49, 59, 0.12);
+  --radius: 18px;
+  --max: 1180px;
+}
+
+/* Base styles */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  background: #3a3a3a;
+  display: flex;
+  flex-direction: column;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #000;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+/* Header layout */
+.site-header {
+  border-bottom: 2px solid #000;
+  background: linear-gradient(135deg, #000 0%, #5a5a5a 100%);
+  backdrop-filter: blur(5px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.header-inner,
+.main-content,
+.site-footer-inner {
+  width: min(92%, var(--max));
+  margin: 0 auto;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+}
+.brand-mark {
+  width: 54px;
+  height: 54px;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.brand-copy p { margin: 0; }
+.brand-title {
+  font-size: 1.56rem;
+  color: var(--brand-red);
+  font-family: var(--header-title-font);
+  line-height: 1;
+}
+.brand-tagline {
+  font-size: 0.9rem;
+  color: var(--brand-red);
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* Shared layout and cards */
+.main-content {
+  flex: 1;
+  padding: 2rem 0 4rem;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.4rem;
+  align-items: center;
+  padding: 1.3rem;
+  margin-bottom: 1.5rem;
+}
+.hero img,
+.profile img,
+.contact-image,
+.figure-card img {
+  width: 100%;
+  display: block;
+  border-radius: calc(var(--radius) - 6px);
+  border: 2px solid #000;
+  background: #fff;
+}
+.contact-card .contact-image {
+  margin-bottom: 1.75rem;
+}
+.hero h1,
+.hero h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.15;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+body.home-page .hero-subtitle {
+  display: block;
+  font-size: 0.78em;
+}
+.hero p { margin-top: 0; color: var(--soft-ink); }
+
+.button-row,
+.two-col,
+.gallery-grid,
+.contact-grid,
+.info-grid { display: grid; gap: 1rem; }
+
+.button-row {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  margin-top: 1rem;
+}
+.button,
+.secondary-button,
+button.button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.9rem 1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+.button {
+  background: var(--brand-red);
+  color: #fff;
+}
+.secondary-button {
+  background: rgba(47, 111, 143, 0.12);
+  color: var(--accent-2);
+  border: 1px solid #000;
+}
+body.about-page .about-hobbies-link {
+  margin-top: 1rem;
+}
+
+.section { margin-top: 1.5rem; }
+.section h1, .section h2, .section h3 { margin-top: 0; }
+
+.info-box,
+.media-card,
+.contact-card { padding: 1.15rem; }
+
+.info-box h2,
+.info-box h3,
+.media-card h2,
+.media-card h3,
+.contact-card h2,
+.contact-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+.info-box p,
+.media-card p,
+.contact-card p {
+  margin-top: 0;
+  color: var(--soft-ink);
+}
+.contact-action {
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+}
+
+.two-col,
+.contact-grid,
+.info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.profile {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.check-list { padding-left: 1.25rem; }
+.check-list li { margin-bottom: 0.45rem; }
+
+.gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.figure-card { padding: 0.9rem; }
+.figure-card figcaption {
+  margin-top: 0.6rem;
+  font-weight: 700;
+  color: var(--soft-ink);
+}
+
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.95);
+}
+caption {
+  text-align: left;
+  padding: 0.75rem 0;
+  font-weight: 700;
+}
+th, td {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #000;
+  text-align: left;
+}
+th { background: rgba(47, 111, 143, 0.12); }
+
+.audio-wrap {
+  background: rgba(255,255,255,0.9);
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid #000;
+}
+audio { width: 100%; }
+
+/* Form styles */
+form { display: grid; gap: 1rem; }
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid #000;
+  font: inherit;
+  background: rgba(255,255,255,0.98);
+}
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Footer styles */
+.site-footer {
+  border-top: 2px solid #000;
+  background: #bfbfbf;
+}
+.site-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+}
+.site-footer-inner p { margin: 0; }
+.footer-title {
+  font-weight: 700;
+  color: var(--ink);
+}
+body.home-page .hero-photo {
+  display: flex;
+  justify-content: center;
+}
+body.home-page .hero-photo img {
+  width: min(100%, 260px);
+  max-height: 360px;
+  object-fit: cover;
+}
+.small {
+  font-size: 0.95rem;
+  color: var(--soft-ink);
+}
+
+/* Responsive layout */
+@media (max-width: 920px) {
+  .hero,
+  .profile,
+  .two-col,
+  .contact-grid,
+  .info-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .main-content { padding-top: 1.2rem; }
+  .site-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

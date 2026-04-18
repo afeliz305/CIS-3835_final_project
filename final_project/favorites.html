@@ -1,0 +1,110 @@
+<!--
+Name: Anthony Feliz
+Date: April 1, 2026
+Description: Favorites and media page with an audio file for the FIU final project website.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Favorites | Anthony F. Feliz</title>
+  <meta name="description" content="Favorites and media page with an audio file for the FIU final project website.">
+  <link rel="icon" type="image/png" href="assets/images/Antman%20logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body class="favorites-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Site header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Go to home page">
+        <img class="brand-mark" src="assets/images/Antman%20logo.png" alt="Anthony F. Feliz site badge">
+        <div class="brand-copy">
+          <p class="brand-title">Anthony F. Feliz</p>
+          <p class="brand-tagline">About Me Project</p>
+        </div>
+      </a>
+      <details class="site-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="interests.html">My Interests</a></li>
+            <li><a href="favorites.html" class="active" aria-current="page">My Favorites</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main id="main-content" class="main-content">
+    <!-- Favorite artist -->
+    <section class="section hero card">
+      <div>
+        <h1>J. Cole (My Favorite Artist)</h1>
+        <p>Music has been a huge part of my life since I started studying it in the 3rd grade. I started with the flute and later got into the percussion section, playing drums and bass drums, which really built my connection to rhythm and sound. I'm big on both beats and lyrics, which is why J. Cole is my favorite artist. His music brings strong storytelling and powerful production together. I'm drawn to artists who can make you feel something while still having a beat that hits, because that's what makes music stand out to me.</p>
+        <div class="audio-wrap">
+          <audio controls>
+            <source src="assets/audio/J.%20Cole%20-%20Two%20Six%20.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </div>
+      <div>
+        <img src="assets/images/favorite%20J.cole.png" alt="Favorite artist board image" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Favorite lists -->
+    <div class="section info-grid">
+      <article class="media-card card">
+        <h2>My Favorite Artist</h2>
+        <ul class="check-list">
+          <li>J. Cole</li>
+          <li>Joyner Lucas</li>
+          <li>Logic</li>
+        </ul>
+      </article>
+      <article class="media-card card">
+        <h2>My Favorite Shows &amp; Movies</h2>
+        <ul class="check-list">
+          <li>Pulp Fiction</li>
+          <li>Sons of Anarchy</li>
+          <li>Breaking Bad</li>
+        </ul>
+      </article>
+      <article class="media-card card">
+        <h2>My Favorite Games</h2>
+        <ul class="check-list">
+          <li>Halo Infinite</li>
+          <li>Forza Horizon</li>
+          <li>GTA 5</li>
+        </ul>
+      </article>
+      <article class="media-card card">
+        <h2>My Favorite Actors</h2>
+        <ul class="check-list">
+          <li>Denzel Washington</li>
+          <li>Christian Bale</li>
+          <li>Samuel L. Jackson</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <!-- Site footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="footer-title">Anthony F. Feliz</p>
+      <p class="small">COS 3085 Web Design<br>Final Project 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

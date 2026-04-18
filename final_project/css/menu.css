@@ -1,0 +1,92 @@
+/*
+Name: Anthony Feliz
+Date: April 5, 2026
+Description: Menu navigation stylesheet for the FIU final project website.
+*/
+
+/* Menu button and dropdown */
+.site-menu {
+  position: relative;
+}
+.site-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #000;
+  background: #000;
+  color: var(--brand-red);
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  list-style: none;
+  user-select: none;
+}
+.site-menu summary::-webkit-details-marker { display: none; }
+.site-menu summary::before {
+  content: "\2630";
+  font-size: 1rem;
+}
+.site-menu summary:hover,
+.site-menu summary:focus-visible,
+.site-menu[open] summary {
+  background: #1a1a1a;
+  border-color: #000;
+  outline: none;
+}
+.site-menu nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.65rem);
+  width: min(280px, 86vw);
+  padding: 0.7rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #000;
+  box-shadow: var(--shadow);
+}
+.nav-list {
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nav-list a {
+  display: block;
+  text-decoration: none;
+  color: var(--brand-red);
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0.7rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-weight: 700;
+}
+.nav-list a:hover,
+.nav-list a:focus-visible,
+.nav-list a.active,
+.nav-list a[aria-current="page"] {
+  background: #d9d9d9;
+  border-color: #000;
+  outline: none;
+}
+
+/* Mobile menu layout */
+@media (max-width: 700px) {
+  .site-menu {
+    width: 100%;
+  }
+  .site-menu summary {
+    justify-content: center;
+  }
+  .site-menu nav {
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+  .nav-list a {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.95rem;
+  }
+}
